@@ -104,7 +104,18 @@ class MainActivity : ComponentActivity() {
                 databaseEnabled = true
             }
 
-            webViewClient = WebViewClient()
+            // Identify as Android TV so the web app activates TV mode and D-pad spatial navigation
+            val baseUserAgent = settings.userAgentString
+            settings.userAgentString = "$baseUserAgent Android TV"
+
+            webViewClient = object : WebViewClient() {
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    view?.evaluateJavascript(
+                        "document.body.classList.add('tv-mode');",
+                        null
+                    )
+                }
+            }
             webChromeClient = object : WebChromeClient() {
                 override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
                     if (view == null || callback == null) {
@@ -242,6 +253,7 @@ class MainActivity : ComponentActivity() {
     private fun loadConfiguredUrl(url: String) {
         setupContainer.visibility = View.GONE
         statusText.text = getString(R.string.status_ready)
+        webView.requestFocus()
         webView.loadUrl(url)
     }
 
