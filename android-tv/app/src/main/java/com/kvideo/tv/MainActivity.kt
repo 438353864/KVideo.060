@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
         }
 
         webView.apply {
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            setLayerType(View.LAYER_TYPE_NONE, null)
 
             settings.apply {
                 javaScriptEnabled = true
